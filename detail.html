@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>詳細 - 性被害対応サポート</title>
+    
+    <meta name="theme-color" content="#6366f1">
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            min-height: 80vh;
+        }
+
+        .back-button {
+            background: #e5e7eb;
+            color: #374151;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .back-button:hover {
+            background: #d1d5db;
+        }
+
+        h1 {
+            color: #1f2937;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .content {
+            color: #374151;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .content h2 {
+            color: #1f2937;
+            font-size: 1.3rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content li {
+            margin-bottom: 10px;
+        }
+
+        .alert-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .alert-box strong {
+            color: #991b1b;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .info-box strong {
+            color: #1e40af;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-button" onclick="goBack()">← 戻る</button>
+        
+        <h1 id="title"></h1>
+        <div id="badge"></div>
+        
+        <div class="content" id="content">
+            <!-- ここに内容が動的に表示されます -->
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // URLパラメータから種類を取得
+        const params = new URLSearchParams(window.location.search);
+        const type = params.get('type');
+
+        // 各カテゴリーのコンテンツ
+        const contentData = {
+            chikan: {
+                title: '痴漢の詳細',
+                badge: '🚃 痴漢',
+                badgeClass: 'chikan',
+                content: `
+                    <div class="alert-box">
+                        <strong>⚡ 今すぐできること</strong>
+                        被害を受けている最中または直後の場合、以下の行動を検討してください。
+                    </div>
+
+                    <h2>📝 すぐに取るべき行動</h2>
+                    <ul>
+                        <li><strong>声を出す：</strong>「やめてください」と明確に伝える</li>
+                        <li><strong>証拠を確保：</strong>周囲の人に助けを求める、駅員に報告する</li>
+                        <li><strong>警察に通報：</strong>110番または最寄りの交番へ</li>
+                        <li><strong>医療機関の受診：</strong>必要に応じて診断書を取得</li>
+                    </ul>
+
+                    <h2>📞 相談窓口</h2>
+                    <div class="info-box">
+                        <strong>性犯罪・性暴力被害者のためのワンストップ支援センター</strong>
+                        全国共通番号：#8891（はやくワンストップ）<br>
+                        24時間365日対応
+                    </div>
+
+                    <h2>💡 その後の対応</h2>
+                    <ul>
+                        <li>被害届の提出を検討する</li>
+                        <li>弁護士への相談（法テラスなど）</li>
+                        <li>カウンセリングの利用</li>
+                    </ul>
+                `
+            },
+            tosatsu: {
+                title: '盗撮の詳細',
+                badge: '📷 盗撮',
+                badgeClass: 'tosatsu',
+                content: `
+                    <div class="alert-box">
+                        <strong>⚡ 今すぐできること</strong>
+                        盗撮を発見した、または被害に遭った場合の対応です。
+                    </div>
+
+                    <h2>📝 すぐに取るべき行動</h2>
+                    <ul>
+                        <li><strong>現場を確保：</strong>可能であれば加害者を特定・確保</li>
+                        <li><strong>警察に通報：</strong>110番または最寄りの交番へ</li>
+                        <li><strong>証拠の保全：</strong>画像・動画の削除を求める前に警察へ</li>
+                        <li><strong>周囲の協力：</strong>目撃者の確保</li>
+                    </ul>
+
+                    <h2>📞 相談窓口</h2>
+                    <div class="info-box">
+                        <strong>性犯罪・性暴力被害者のためのワンストップ支援センター</strong>
+                        全国共通番号：#8891（はやくワンストップ）<br>
+                        24時間365日対応
+                    </div>
+
+                    <h2>💡 その後の対応</h2>
+                    <ul>
+                        <li>被害届の提出</li>
+                        <li>画像・動画の削除依頼（プロバイダ責任制限法）</li>
+                        <li>民事訴訟の検討</li>
+                        <li>心のケア（カウンセリング）</li>
+                    </ul>
+                `
+            },
+            fudoui: {
+                title: '不同意性交の詳細',
+                badge: '⚠️ 不同意性交',
+                badgeClass: 'fudoui',
+                content: `
+                    <div class="alert-box">
+                        <strong>⚡ まず、あなたの安全が最優先です</strong>
+                        無理をせず、できることから始めましょう。
+                    </div>
+
+                    <h2>📝 すぐに取るべき行動（可能な範囲で）</h2>
+                    <ul>
+                        <li><strong>安全な場所へ：</strong>まず安全を確保する</li>
+                        <li><strong>証拠の保全：</strong>着ていた服を保管、シャワーは可能なら後で</li>
+                        <li><strong>医療機関の受診：</strong>性感染症検査、緊急避妊、診断書</li>
+                        <li><strong>警察への相談：</strong>無理のない範囲で検討</li>
+                    </ul>
+
+                    <h2>📞 相談窓口（匿名可）</h2>
+                    <div class="info-box">
+                        <strong>性犯罪・性暴力被害者のためのワンストップ支援センター</strong>
+                        全国共通番号：#8891（はやくワンストップ）<br>
+                        24時間365日対応・匿名相談可能<br><br>
+                        
+                        <strong>性犯罪被害相談電話</strong>
+                        全国共通番号：#8103（ハートさん）
+                    </div>
+
+                    <h2>🏥 医療的対応</h2>
+                    <ul>
+                        <li>72時間以内：緊急避妊薬の処方</li>
+                        <li>性感染症の検査と予防投薬</li>
+                        <li>外傷の治療</li>
+                        <li>診断書の作成（後日でも可）</li>
+                    </ul>
+
+                    <h2>💡 その後のサポート</h2>
+                    <ul>
+                        <li>被害届の提出（期限はありません）</li>
+                        <li>カウンセリング・心理的支援</li>
+                        <li>法的支援（弁護士、法テラス）</li>
+                        <li>経済的支援（犯罪被害者給付金など）</li>
+                    </ul>
+                `
+            },
+            sonota: {
+                title: 'その他の性被害',
+                badge: '💬 その他',
+                badgeClass: 'sonota',
+                content: `
+                    <div class="alert-box">
+                        <strong>⚡ どんな被害でも相談できます</strong>
+                        上記のカテゴリーに当てはまらない被害も、相談・支援の対象です。
+                    </div>
+
+                    <h2>📝 該当する可能性のある被害</h2>
+                    <ul>
+                        <li>セクシャルハラスメント</li>
+                        <li>ストーキング</li>
+                        <li>リベンジポルノ</li>
+                        <li>デジタル性暴力</li>
+                        <li>児童への性的虐待</li>
+                        <li>その他の性的な嫌がらせ</li>
+                    </ul>
+
+                    <h2>📞 総合相談窓口</h2>
+                    <div class="info-box">
+                        <strong>性犯罪・性暴力被害者のためのワンストップ支援センター</strong>
+                        全国共通番号：#8891（はやくワンストップ）<br>
+                        24時間365日対応<br><br>
+
+                        <strong>よりそいホットライン</strong>
+                        電話：0120-279-338<br>
+                        24時間365日・無料・匿名
+                    </div>
+
+                    <h2>💡 取るべき行動</h2>
+                    <ul>
+                        <li><strong>記録を残す：</strong>日時、場所、状況をメモ</li>
+                        <li><strong>証拠の保全：</strong>メール、SNS、写真など</li>
+                        <li><strong>相談する：</strong>上記の窓口や信頼できる人へ</li>
+                        <li><strong>専門家に相談：</strong>警察、弁護士、カウンセラー</li>
+                    </ul>
+
+                    <h2>🔗 その他の相談先</h2>
+                    <ul>
+                        <li><strong>法テラス：</strong>0570-078374（法的トラブル全般）</li>
+                        <li><strong>みんなの人権110番：</strong>0570-003-110</li>
+                        <li><strong>DV相談ナビ：</strong>#8008</li>
+                    </ul>
+                `
+            }
+        };
+
+        // カテゴリーに応じた色を設定
+        const badgeColors = {
+            chikan: 'background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;',
+            tosatsu: 'background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white;',
+            fudoui: 'background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white;',
+            sonota: 'background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white;'
+        };
+
+        // コンテンツを表示
+        if (type && contentData[type]) {
+            const data = contentData[type];
+            document.getElementById('title').textContent = data.title;
+            
+            const badge = document.createElement('span');
+            badge.className = 'category-badge';
+            badge.textContent = data.badge;
+            badge.style.cssText = badgeColors[type];
+            document.getElementById('badge').appendChild(badge);
+            
+            document.getElementById('content').innerHTML = data.content;
+        } else {
+            document.getElementById('title').textContent = 'ページが見つかりません';
+            document.getElementById('content').innerHTML = '<p>指定されたカテゴリーが見つかりませんでした。</p>';
+        }
+    </script>
+</body>
+</html>
